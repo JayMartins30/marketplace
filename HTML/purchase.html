@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Purchase Guide</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="shortcut icon" href="/assets/download.png" type="image/x-icon">
+  <style>
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f9f9f9;
+      padding: 20px;
+      color: #333;
+    }
+    .guide-container {
+      max-width: 900px;
+      margin: auto;
+      background: #fff;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    }
+    h1 {
+      color: #1a7f37;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+    h2 {
+      margin-top: 30px;
+      color: #1a7f37;
+      text-align: center;
+    }
+    h3{
+        text-align: center;
+    }
+
+    .steps{
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+      flex-wrap: wrap;
+    }
+    .step {
+       text-align: center;
+    flex: 1;
+    min-width: 250px;
+    padding: 30px;
+    position: relative;
+    }
+    
+.step-number {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #2e8b57;
+    color: white;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 1.2rem;
+  }
+    .step-icon {
+      font-size: 3rem;
+      color: #1a7f37;
+      width: 20px; 
+      margin: 30px 0 20px;
+    }
+    .step div{
+        text-align: center;
+    }
+    
+    ul li {
+        list-style: none;
+        margin-bottom: 10px;
+    }
+    .contact i {
+      margin-right: 8px;
+      color: #1a7f37;
+    }
+  </style>
+</head>
+<body>
+
+    
+     <div class="home">
+    <span><a href="/HTML/index.html"> <i class="fa fa-arrow-left">Home</i></a></span>
+   </div>
+
+
+  <div class="guide-container">
+
+    <h1> Purchase Guide</h1>
+    <p><strong>NEXUS  STORE</strong></p>
+      <div class="steps">
+       <div class="step">
+          <div class="step-number">1</div>
+          <i class="fa fa-search step-icon"></i>
+          <h3> Browse Products</h3>
+          <p>Browse categories or use the search bar to find groceries.</p>
+       </div>
+
+       <div class="step">
+           <div class="step-number">2</div>
+           <i class="fa fa-cart-plus step-icon"></i>
+           <h3> Select Items</h3>
+           <p>Choose products and click <strong>Add to Cart</strong>.</p>
+       </div>
+
+       <div class="step">
+           <div class="step-number">3</div>
+           <i class="fa fa-shopping-cart step-icon"></i>
+           <h3> Review Cart</h3>
+           <p>Check your items, update quantities, or remove products.</p>
+       </div>
+
+       <div class="step">
+           <div class="step-number">4</div>
+           <i class="fa fa-credit-card step-icon"></i>
+           <h3> Checkout</h3>
+           <p>Enter delivery details and select a preferred delivery time.</p>
+       </div>
+
+       <div class="step">
+           <div class="step-number">5</div>
+           <i class="fa fa-money step-icon"></i>
+           <h3> Payment</h3>
+              <ul>
+                <li>Cash on Delivery</li>
+                <li>Bank Transfer</li>
+                <li>Card / Online Payment</li>
+              </ul>
+       </div>
+
+       <div class="step">
+           <div class="step-number">6</div>
+           <i class="fa fa-check-circle step-icon"></i>
+           <h3> Order Confirmation</h3>
+           <p>You will receive confirmation via SMS, WhatsApp, or Email.</p>
+       </div>
+
+       <div class="step">
+            <div class="step-number">7</div>
+            <i class="fa fa-truck step-icon"></i>
+            <h3> Delivery</h3>
+            <p>Please be available to receive and check your order.</p>
+       </div>
+
+       <div class="step">
+           <div class="step-number">8</div>
+           <i class="fa fa-refresh step-icon"></i>
+           <h3> After Delivery</h3>
+           <p>Report missing, damaged, or wrong items within the return period,(if occured).</p>
+       </div>
+
+        
+      </div>
+      <h2> Need Help?</h2>
+           <div class="contact">
+           <p><i class="fa fa-phone"></i> [Phone Number]</p>
+           <p><i class="fa fa-envelope"></i> [Email Address]</p>
+        </div>
+  </div>
+
+</body>
+</html>

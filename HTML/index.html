@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="shortcut icon" href="/assets/download.png" type="image/x-icon">
+    <link rel="stylesheet" href="/CSS/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="/JS/script.js" defer></script>
+    <title>Campus Marketplace || AKSU</title>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <img src="/assets/download.png" alt="logo" class="logos">
+            <span class="logo-text">NEXUS</span>
+        </div>
+
+        <ul class="nav">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#categories">Categories</a></li>
+            <li><a href="#products">Products</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="/HTML/purchase.html">Purchase Guide</a></li>
+            <li><a href="/HTML/delivery.html">Delivery Policy</a></li>
+          
+        </ul>
+
+        <div style="display: flex;gap: 20px;">
+        <div class="cart-icon">
+            <i class="fa fa-shopping-cart"></i>
+            <span class="cart-count">0</span>
+        </div>
+        <i class="fa fa-bars" id="hamburger" onclick="hamburger()"></i>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Your One-Stop Campus Marketplace</h1>
+            <p class="hero-subtitle">Get all your groceries, snacks, and daily essentials delivered right to your dorm or campus location. Fast, affordable, and convenient shopping for AKSU students.</p>
+            <div class="hero-buttons">
+                <button class="btn btn-hero-primary">Shop Now</button>
+                <button class="btn btn-hero-secondary">View Categories</button>
+            </div>
+            <div class="hero-features">
+                <div class="feature">
+                    <i class="fa fa-truck"></i>
+                    <span>Free Delivery on orders over ₦5,000</span>
+                </div>
+                <div class="feature">
+                    <i class="fa fa-clock-o"></i>
+                    <span>2-Hour Campus Delivery</span>
+                </div>
+                <div class="feature">
+                    <i class="fa fa-shield"></i>
+                    <span>Secure Payment</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="cat" id="categories">
+        <div class="section-header">
+            <h2>Main Categories</h2>
+            <p>Browse through our wide range of products</p>
+        </div>
+        <div class="main">
+            <div class="card">
+                <div class="card-image">
+                    <img src="https://azafricanstore.com/wp-content/uploads/2025/08/2.jpg" alt="Groceries">
+                </div>
+                <div class="card-content">
+                    <h3>Groceries</h3>
+                    <p>Daily essentials and household items</p>
+                    <button class="btn-card" id="one">Browse →</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-image">
+                    <img src="https://azafricanstore.com/wp-content/uploads/2025/08/22.jpg" alt="Vegetables">
+                </div>
+                <div class="card-content">
+                    <h3>Vegetables & Protein</h3>
+                    <p>Fresh produce and frozen foods</p>
+                    <button class="btn-card" id="two">Browse →</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-image">
+                    <img src="https://azafricanstore.com/wp-content/uploads/2025/08/Drinks-.jpg" alt="Drinks">
+                </div>
+                <div class="card-content">
+                    <h3>Drinks</h3>
+                    <p>Beverages, juices, and refreshments</p>
+                    <button class="btn-card" id="three">Browse →</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-image">
+                    <img src="https://azafricanstore.com/wp-content/uploads/2025/08/Grain.jpg" alt="Grains">
+                </div>
+                <div class="card-content">
+                    <h3>Grains & Legumes</h3>
+                    <p>Rice, beans, cereals and more</p>
+                    <button class="btn-card" id="four">Browse →</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-image">
+                    <img src="https://azafricanstore.com/wp-content/uploads/2025/08/Snacks-.jpg" alt="Snacks">
+                </div>
+                <div class="card-content">
+                    <h3>Snacks & Sweets</h3>
+                    <p>Biscuits, chocolates, and treats</p>
+                    <button class="btn-card" id="five">Browse →</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-image">
+                    <img src="https://5.imimg.com/data5/SELLER/Default/2023/5/305963529/FX/LI/OC/98758710/indian-whole-spices-500x500.jpg" alt="Spices">
+                </div>
+                <div class="card-content">
+                    <h3>Sauce & Spices</h3>
+                    <p>Cooking essentials and seasonings</p>
+                    <button class="btn-card" id="six">Browse →</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products Section -->
+    <section class="products" id="products">
+        <div class="section-header">
+            <h2>Featured Products</h2>
+            <p>Popular items among students</p>
+        </div>
+        <div class="main">
+            <div class="product-card">
+                <img src="/assets/noodles.jpg" alt="Indomie Noodles">
+                <div class="product-info">
+                    <h3>Indomie Noodles</h3>
+                    <p class="product-desc">Instant noodles - Chicken flavor</p>
+                    <div class="product-price">
+                        <span class="price">₦250</span>
+                        <span class="old-price">₦300</span>
+                    </div>
+                    <button class="btn-add-to-cart">
+                        <i class="fa fa-cart-plus"></i> Add to Cart
+                    </button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="/assets/bread.jpg" alt="Bread">
+                <div class="product-info">
+                    <h3>Fresh Bread</h3>
+                    <p class="product-desc">Sliced bread - 500g</p>
+                    <div class="product-price">
+                        <span class="price">₦450</span>
+                    </div>
+                    <button class="btn-add-to-cart">
+                        <i class="fa fa-cart-plus"></i> Add to Cart
+                    </button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="/assets/eggs.jpg" alt="Eggs">
+                <div class="product-info">
+                    <h3>Fresh Eggs</h3>
+                    <p class="product-desc">Crate of 30 eggs</p>
+                    <div class="product-price">
+                        <span class="price">₦2,100</span>
+                    </div>
+                    <button class="btn-add-to-cart">
+                        <i class="fa fa-cart-plus"></i> Add to Cart
+                    </button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="/assets/bottle water.jpg" alt="Water">
+                <div class="product-info">
+                    <h3>Bottled Water</h3>
+                    <p class="product-desc">Pack of 12 bottles (75cl)</p>
+                    <div class="product-price">
+                        <span class="price">₦1,200</span>
+                        <span class="old-price">₦1,500</span>
+                    </div>
+                    <button class="btn-add-to-cart">
+                        <i class="fa fa-cart-plus"></i> Add to Cart
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="how-it-works" id="about">
+        <div class="section-header">
+            <h2>How It Works</h2>
+            <p>Get your items in 3 simple steps</p>
+        </div>
+        <div class="steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <i class="fa fa-search step-icon"></i>
+                <h3>Browse & Select</h3>
+                <p>Choose from our wide range of products</p>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <i class="fa fa-credit-card step-icon"></i>
+                <h3>Checkout</h3>
+                <p>Pay securely online or cash on delivery</p>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <i class="fa fa-truck step-icon"></i>
+                <h3>Delivery</h3>
+                <p>Get your order delivered to your location</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="cta-content">
+            <h2>Ready to shop?</h2>
+            <p>Join thousands of AKSU students who shop conveniently on our platform</p>
+            <div class="cta-buttons">
+                <button class="btn btn-primary">Create Account</button>
+                <button class="btn btn-secondary">Browse Products</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" id="contact">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>AKSU Market</h3>
+                <p>Your campus shopping companion. Fast, reliable, and student-friendly.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fa fa-facebook"></i></a>
+                    <a href="#"><i class="fa fa-twitter"></i></a>
+                    <a href="#"><i class="fa fa-instagram"></i></a>
+                    <a href="#"><i class="fa fa-whatsapp"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#categories">Categories</a></li>
+                    <li><a href="#products">Products</a></li>
+                    <li><a href="#about">About Us</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Delivery Policy</a></li>
+                    <li><a href="#">Return Policy</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Contact Info</h4>
+                <ul>
+                    <li><i class="fa fa-map-marker"></i> Akwa Ibom State University</li>
+                    <li><i class="fa fa-phone"></i> +234 906 479 4593</li>
+                    <li><i class="fa fa-envelope"></i> nexusmarket@gmail.com</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2026 AKSU NEXUS Marketplace. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

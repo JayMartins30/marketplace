@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    
+    <!-- Firebase -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="/CSS/admin.css">
+</head>
+<body>
+
+<div class="dashboard">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <h2 class="logo">Admin</h2>
+
+        <ul class="nav">
+            <li class="nav-item active" data-section="overview">
+                <i class="fa-solid fa-chart-line"></i> Dashboard
+            </li>
+            <li class="nav-item" data-section="groceries">
+                <i class="fa-solid fa-cart-shopping"></i> Groceries
+            </li>
+            <li class="nav-item" data-section="vegetables">
+                <i class="fa-solid fa-carrot"></i> Vegetables
+            </li>
+            <li class="nav-item" data-section="drinks">
+                <i class="fa-solid fa-mug-hot"></i> Drinks
+            </li>
+            <li class="nav-item" data-section="grains">
+                <i class="fa-solid fa-seedling"></i> Grains
+            </li>
+            <li class="nav-item" data-section="snacks">
+                <i class="fa-solid fa-cookie"></i> Snacks
+            </li>
+            <li class="nav-item" data-section="sauces">
+                <i class="fa-solid fa-pepper-hot"></i> Sauce & Spices
+            </li>
+        </ul>
+
+        <div class="auth" id="logoutBtn">
+            <i class="fa-solid fa-arrow-right-from-bracket"></i> Logout
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+        <!-- TOP BAR -->
+        <header class="topbar">
+            <h1 id="sectionTitle">Overview</h1>
+            <div class="admin-profile">
+                <img src="/assets/download.png" alt="admin" class="profile">
+                <span id="adminUsername">Username</span>
+            </div>
+        </header>
+
+        <!-- MAIN CONTENT AREA -->
+        <div id="contentArea">
+            <!-- Overview Section (Default) -->
+            <section id="overview" class="content-section active">
+                <!-- STATS CARDS -->
+                <div class="cards">
+                    <div class="card orders">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                        <h3>Orders</h3>
+                        <p id="ordersCount">-</p>
+                    </div>
+
+                    <div class="card products">
+                        <i class="fa-solid fa-boxes-stacked"></i>
+                        <h3>Products</h3>
+                        <p id="productsCount">-</p>
+                    </div>
+
+                    <div class="card users">
+                        <i class="fa-solid fa-users"></i>
+                        <h3>Users</h3>
+                        <p id="usersCount">-</p>
+                    </div>
+
+                    <div class="card deliveries">
+                        <i class="fa-solid fa-truck-fast"></i>
+                        <h3>Deliveries</h3>
+                        <p id="deliveriesCount">-</p>
+                    </div>
+
+                    <div class="card payments">
+                        <i class="fa-solid fa-credit-card"></i>
+                        <h3>Payments</h3>
+                        <p id="paymentsCount">-</p>
+                    </div>
+
+                    <div class="card reports">
+                        <i class="fa-solid fa-chart-pie"></i>
+                        <h3>Reports</h3>
+                        <p id="reportsCount">-</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Groceries Section -->
+            <section id="groceries" class="content-section">
+                <div class="section-header">
+                    <h2>Manage Groceries</h2>
+                    <button class="btn-add" onclick="openAddProductModal('groceries')">
+                        <i class="fa-solid fa-plus"></i> Add Product
+                    </button>
+                </div>
+                <div id="groceriesTable" class="table-container">
+                    <!-- Groceries table will be loaded here -->
+                </div>
+            </section>
+
+            <!-- Vegetables Section -->
+            <section id="vegetables" class="content-section">
+                <div class="section-header">
+                    <h2>Manage Vegetables</h2>
+                    <button class="btn-add" onclick="openAddProductModal('vegetables')">
+                        <i class="fa-solid fa-plus"></i> Add Product
+                    </button>
+                </div>
+                <div id="vegetablesTable" class="table-container">
+                    <!-- Vegetables table will be loaded here -->
+                </div>
+            </section>
+
+            <!-- Drinks Section -->
+            <section id="drinks" class="content-section">
+                <div class="section-header">
+                    <h2>Manage Drinks</h2>
+                    <button class="btn-add" onclick="openAddProductModal('drinks')">
+                        <i class="fa-solid fa-plus"></i> Add Product
+                    </button>
+                </div>
+                <div id="drinksTable" class="table-container">
+                    <!-- Drinks table will be loaded here -->
+                </div>
+            </section>
+
+            <!-- Grains Section -->
+            <section id="grains" class="content-section">
+                <div class="section-header">
+                    <h2>Manage Grains</h2>
+                    <button class="btn-add" onclick="openAddProductModal('grains')">
+                        <i class="fa-solid fa-plus"></i> Add Product
+                    </button>
+                </div>
+                <div id="grainsTable" class="table-container">
+                    <!-- Grains table will be loaded here -->
+                </div>
+            </section>
+
+            <!-- Snacks Section -->
+            <section id="snacks" class="content-section">
+                <div class="section-header">
+                    <h2>Manage Snacks</h2>
+                    <button class="btn-add" onclick="openAddProductModal('snacks')">
+                        <i class="fa-solid fa-plus"></i> Add Product
+                    </button>
+                </div>
+                <div id="snacksTable" class="table-container">
+                    <!-- Snacks table will be loaded here -->
+                </div>
+            </section>
+
+            <!-- Sauce & Spices Section -->
+            <section id="sauces" class="content-section">
+                <div class="section-header">
+                    <h2>Manage Sauce & Spices</h2>
+                    <button class="btn-add" onclick="openAddProductModal('sauces')">
+                        <i class="fa-solid fa-plus"></i> Add Product
+                    </button>
+                </div>
+                <div id="saucesTable" class="table-container">
+                    <!-- Sauces table will be loaded here -->
+                </div>
+            </section>
+        </div>
+    </main>
+</div>
+
+<!-- Add Product Modal -->
+<div id="addProductModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 id="modalTitle">Add Product</h3>
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+        </div>
+        <div class="modal-body">
+            <form id="productForm">
+                <input type="hidden" id="productId">
+                <input type="hidden" id="productCategory">
+                
+                <div class="form-group">
+                    <label for="productName">Product Name</label>
+                    <input type="text" id="productName" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="productPrice">Price (₦)</label>
+                    <input type="number" id="productPrice" step="0.01" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="productStock">Stock Quantity</label>
+                    <input type="number" id="productStock" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="productDescription">Description</label>
+                    <textarea id="productDescription" rows="3"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="productImage">Image URL</label>
+                    <input type="text" id="productImage" placeholder="https://example.com/image.jpg">
+                </div>
+                
+                <div class="form-actions">
+                    <button type="button" class="btn-cancel" onclick="closeModal()">Cancel</button>
+                    <button type="submit" class="btn-submit">Save Product</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- JavaScript -->
+<script src="/JS/admin.js" defer></script>
+</body>
+</html>

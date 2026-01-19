@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Groceries Store - Campus Marketplace || AKSU</title>
+
+    <link rel="stylesheet" href="/CSS/grocries.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="shortcut icon" href="/assets/download.png" type="image/x-icon">
+    
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <img src="/assets/download.png" alt="logo" class="logos">
+            <span class="logo-text">NEXUS</span>
+        </div>
+
+        <ul class="nav">
+            <li><a href="/HTML/index.html">Home</a></li>
+            <li><a href="/HTML/index.html#categories">Categories</a></li>
+            <li><a href="#products">Products</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="/HTML/purchase.html">Purchase Guide</a></li>
+            <li><a href="/HTML/delivery.html">Delivery Policy</a></li>
+        </ul>
+       
+        <div style="display: flex; gap: 20px;">
+            <div class="cart-icon">
+                <i class="fa fa-shopping-cart"></i>
+                <span class="cart-count">0</span>
+            </div>
+            <i class="fa fa-bars" id="hamburger" onclick="hamburger()"></i>
+        </div>
+    </header>
+
+    <div class="top-bar">
+        <input 
+            type="text" 
+            id="searchInput" 
+            placeholder="Search for items..."
+            oninput="filterProducts()"
+        >
+
+        <select id="sortSelect" onchange="filterProducts()">
+            <option value="all">All Categories</option>
+            <option value="groceries">Groceries</option>
+            <option value="veggies-protein">Veggies & Protein</option>
+            <option value="drinks">Drinks</option>
+            <option value="grains-legumes">Grains & Legumes</option>
+            <option value="snacks-sweets">Snacks & Sweets</option>
+            <option value="sauce-spices">Sauce & Spices</option>
+        </select>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div id="loadingSpinner" class="loading-spinner">
+        <div class="spinner"></div>
+        <p>Loading products...</p>
+    </div>
+
+    <div id="productsContainer">
+        <!-- Products will be dynamically inserted here -->
+    </div>
+
+    <script src="/JS/script.js"></script>
+    <script src="/JS/grocries.js"></script>
+</body>
+</html>
